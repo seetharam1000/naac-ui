@@ -89,9 +89,13 @@ function isAccount(value: unknown): value is Account {
         field in value &&
         isNullableString((value as Record<string, unknown>)[field]),
     );
+  const departmentIdIsValid =
+    !('departmentId' in value) ||
+    isNullableString((value as Record<string, unknown>)['departmentId']);
   return (
     requiredStringFieldsAreValid &&
     contactStringFieldsAreValid &&
+    departmentIdIsValid &&
     'gender' in value &&
     isGender(value.gender)
   );
@@ -134,6 +138,7 @@ export class AuthService {
           username
           enrollId
           department
+          departmentId
           category
           designation
           dob
@@ -164,6 +169,7 @@ export class AuthService {
       username: result.username,
       enrollId: result.enrollId,
       department: result.department,
+      departmentId: result.departmentId ?? null,
       category: result.category,
       designation: result.designation,
       dob: result.dob,

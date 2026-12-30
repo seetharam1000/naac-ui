@@ -5,6 +5,7 @@ export interface Account {
   username: string;
   enrollId: string | null;
   department: string | null;
+  departmentId?: string | null;
   category: string | null;
   designation: string | null;
   dob: string | null;

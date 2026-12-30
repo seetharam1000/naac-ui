@@ -17,11 +17,11 @@
           <h2>Account details</h2>
           <div class="registration-fields">
             <label class="registration-field">
-              <span>Username</span>
+              <span>Username <span class="required-marker" aria-hidden="true">*</span></span>
               <input name="username" [(ngModel)]="user.username" autocomplete="off" required />
             </label>
             <label class="registration-field">
-              <span>Password</span>
+              <span>Password <span class="required-marker" aria-hidden="true">*</span></span>
               <input
                 type="password"
                 name="password"
@@ -31,23 +31,23 @@
               />
             </label>
             <label class="registration-field">
-              <span>Enrollment ID</span>
+              <span>Enrollment ID <span class="required-marker" aria-hidden="true">*</span></span>
               <input name="enrollId" [(ngModel)]="user.enrollId" required />
             </label>
             <label class="registration-field">
-              <span>Department</span>
+              <span>Department <span class="required-marker" aria-hidden="true">*</span></span>
               <input name="department" [(ngModel)]="user.department" required />
             </label>
             <label class="registration-field">
-              <span>Category</span>
+              <span>Category <span class="required-marker" aria-hidden="true">*</span></span>
               <input name="category" [(ngModel)]="user.category" required />
             </label>
             <label class="registration-field">
-              <span>Designation</span>
+              <span>Designation <span class="required-marker" aria-hidden="true">*</span></span>
               <input name="designation" [(ngModel)]="user.designation" required />
             </label>
             <label class="registration-field">
-              <span>Role</span>
+              <span>Role <span class="required-marker" aria-hidden="true">*</span></span>
               <select name="role" [(ngModel)]="user.role" required>
                 @for (role of roles; track role) {
                   <option [value]="role">{{ role }}</option>
@@ -55,7 +55,7 @@
               </select>
             </label>
             <label class="registration-field">
-              <span>Gender</span>
+              <span>Gender <span class="required-marker" aria-hidden="true">*</span></span>
               <select name="gender" [(ngModel)]="user.gender" required>
                 <option [ngValue]="null">Not specified</option>
                 @for (gender of genders; track gender) {
@@ -70,7 +70,7 @@
           <h2>Contact information</h2>
           <div class="registration-fields">
             <label class="registration-field">
-              <span>Email ID</span>
+              <span>Email ID <span class="required-marker" aria-hidden="true">*</span></span>
               <input
                 type="email"
                 name="emailId"
@@ -80,7 +80,7 @@
               />
             </label>
             <label class="registration-field">
-              <span>Primary mobile number</span>
+              <span>Primary mobile number <span class="required-marker" aria-hidden="true">*</span></span>
               <input
                 type="tel"
                 name="primaryMobileNumber"
@@ -90,7 +90,7 @@
               />
             </label>
             <label class="registration-field">
-              <span>Secondary mobile number</span>
+              <span>Secondary mobile number (optional)</span>
               <input
                 type="tel"
                 name="secondaryMobileNumber"
@@ -104,11 +104,11 @@
           <h2>Employment details</h2>
           <div class="registration-fields">
             <label class="registration-field">
-              <span>Date of birth</span>
+              <span>Date of birth <span class="required-marker" aria-hidden="true">*</span></span>
               <input type="date" name="dob" [(ngModel)]="user.dob" required />
             </label>
             <label class="registration-field">
-              <span>Date of joining</span>
+              <span>Date of joining <span class="required-marker" aria-hidden="true">*</span></span>
               <input type="date" name="doj" [(ngModel)]="user.doj" required />
             </label>
           </div>
@@ -160,7 +160,7 @@
             </label>
             <label class="status-field">
               <input type="checkbox" name="status" [(ngModel)]="user.status" />
-              <span>Account active</span>
+              <span>Account active <span class="required-marker" aria-hidden="true">*</span></span>
             </label>
           </div>
         </section>

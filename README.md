@@ -18,6 +18,8 @@ The UI connects to the GraphQL endpoint at `http://localhost:8080/graphql` by de
 
 The admin registration form uploads profile images with `POST /api/users/profile-image`, using the multipart field `file`. The endpoint should return JSON containing the saved image path as `{ "path": "/uploads/profile.jpg" }`; the UI stores that path with the user record.
 
+The Departments page queries `departments` for admins and `department(id: ID!)` for regular users. The login response must include `departmentId` for regular users. The backend must enforce that a regular user can only read their assigned department; hiding other departments in the UI is not authorization.
+
 The UI uses lazy-loaded Login, Registration, My Profile, Records, Dashboard, and menu-page modules. Each sidebar option routes to its own Angular component; the profile and evidence repository pages retain the existing profile and record CRUD workflows. Registration is admin-only. The menu-page components provide separate workspaces for institution, departments, faculty, students, NAAC criteria, IQAC, SSR/AQAR, reports, approvals, and settings. The UI connects to the backend for login, user creation, and records; the additional workspaces are ready for their module-specific data and workflows.
 
 ## Code scaffolding

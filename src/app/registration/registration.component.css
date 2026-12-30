@@ -71,6 +71,10 @@
   font-weight: 700;
 }
 
+.required-marker {
+  color: #c4313b;
+}
+
 .registration-field input,
 .registration-field select,
 .registration-field textarea {

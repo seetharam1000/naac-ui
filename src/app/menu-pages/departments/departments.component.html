@@ -1,10 +1,115 @@
-<main class="module-page">
-  <h1>Departments</h1>
-  <p>Department information and accreditation participation.</p>
-  <section class="card">
-    <div class="card-content">
-      <h2>Department workspace</h2>
-      <p>Department details for the selected academic year will be managed here.</p>
-    </div>
+<main class="department-page">
+  <section class="department-heading">
+    <h1>Departments</h1>
+    <p>Department information and accreditation participation.</p>
   </section>
+
+  @if (isAdmin) {
+    <div class="department-toolbar">
+      <label class="department-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 5 5" />
+        </svg>
+        <input
+          type="search"
+          name="departmentSearch"
+          [(ngModel)]="searchTerm"
+          placeholder="Search departments..."
+          aria-label="Search departments"
+        />
+      </label>
+      <select
+        class="department-status-filter"
+        name="departmentStatus"
+        [(ngModel)]="statusFilter"
+        aria-label="Filter departments by status"
+      >
+        <option value="ALL">All Status</option>
+        <option value="ACTIVE">Active</option>
+        <option value="INACTIVE">Inactive</option>
+      </select>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="department-message error" role="alert">{{ error() }}</p>
+  } @else if (loading()) {
+    <p class="department-message" role="status">Loading departments...</p>
+  } @else if (!filteredDepartments.length) {
+    <p class="department-message" role="status">No departments found.</p>
+  } @else {
+    <div class="department-table-wrap">
+      <table class="department-table">
+        <thead>
+          <tr>
+            <th scope="col">Department name</th>
+            <th scope="col">HOD</th>
+            <th scope="col">Faculty</th>
+            <th scope="col">Students</th>
+            <th scope="col">Programs</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (department of filteredDepartments; track department.id) {
+            <tr>
+              <td>
+                <div class="department-name">
+                  <span class="department-icon" aria-hidden="true">
+                    {{ getDepartmentIcon(department.departmentName) }}
+                  </span>
+                  <div>
+                    <strong>{{ department.departmentName }}</strong>
+                  </div>
+                </div>
+              </td>
+              <td>{{ department.hod || 'Not assigned' }}</td>
+              <td>{{ department.facultyCount }}</td>
+              <td>{{ department.studentCount }}</td>
+              <td>{{ department.program }}</td>
+              <td>
+                <span
+                  class="department-status"
+                  [class.status-active]="department.status.toUpperCase() === 'ACTIVE'"
+                  [class.status-inactive]="department.status.toUpperCase() === 'INACTIVE'"
+                >
+                  <i></i>{{ department.status }}
+                </span>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="view-department-button"
+                  [attr.aria-label]="'View ' + department.departmentName"
+                  (click)="selectedDepartment = department"
+                >
+                  <span aria-hidden="true">◉</span> View
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (selectedDepartment; as department) {
+    <section class="department-detail" aria-labelledby="department-detail-title">
+      <div>
+        <h2 id="department-detail-title">{{ department.departmentName }}</h2>
+        <p>HOD: {{ department.hod || 'Not assigned' }}</p>
+        <p>Program: {{ department.program }}</p>
+      </div>
+      <button
+        type="button"
+        class="close-detail-button"
+        aria-label="Close department details"
+        (click)="selectedDepartment = null"
+      >
+        ×
+      </button>
+    </section>
+  }
 </main>
