@@ -1,0 +1,203 @@
+.institution-page {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 28px 40px;
+}
+
+.institution-hero {
+  display: flex;
+  min-height: 144px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 24px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #082e68, #0875e7);
+  color: #fff;
+}
+
+.institution-hero h1 {
+  margin: 0 0 12px;
+  color: inherit;
+  font-size: 23px;
+}
+
+.institution-hero p {
+  max-width: 470px;
+  margin: 0;
+  color: #e6efff;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.year-badge {
+  flex: 0 0 auto;
+  padding: 11px 17px;
+  border-radius: 24px;
+  background: #fff;
+  color: #17355f;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.institution-form {
+  display: block;
+  max-width: none;
+  margin-top: 16px;
+}
+
+.institution-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.institution-card {
+  margin: 0 0 15px;
+  padding: 22px 21px 20px;
+  border: 1px solid #e6ebf3;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.institution-card h2 {
+  margin: 0;
+  color: #203450;
+  font-size: 15px;
+}
+
+.section-description {
+  margin: 9px 0 23px;
+  color: #728198;
+  font-size: 11px;
+}
+
+.institution-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 18px;
+}
+
+.institution-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+  color: #263a59;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.institution-field input {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #d5deeb;
+  border-radius: 8px;
+  background: #fff;
+  color: #26364b;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.institution-field input:focus {
+  border-color: #1680e9;
+  outline: 2px solid rgb(22 128 233 / 15%);
+}
+
+.institution-field small {
+  min-height: 13px;
+  color: #7a879a;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.institution-form fieldset:disabled .institution-field input {
+  background: #f7f9fc;
+  color: #4d5b70;
+  cursor: not-allowed;
+}
+
+.institution-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.institution-actions button {
+  min-height: 38px;
+  padding: 0 17px;
+  border: 1px solid #d4deeb;
+  border-radius: 8px;
+  background: #fff;
+  color: #273a57;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.institution-actions .submit-button {
+  border-color: #0876e8;
+  background: #0876e8;
+  color: #fff;
+}
+
+.institution-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.institution-message,
+.view-only-message {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.institution-message.error {
+  color: #9c2525;
+  background: #fff0f0;
+}
+
+.institution-message.notice {
+  color: #235d38;
+  background: #eaf7ed;
+}
+
+.view-only-message {
+  color: #536780;
+  background: #eaf1fb;
+}
+
+@media (max-width: 620px) {
+  .institution-page {
+    padding: 18px 14px 28px;
+  }
+
+  .institution-hero {
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px 18px;
+  }
+
+  .institution-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .institution-card {
+    padding: 19px 16px;
+  }
+}

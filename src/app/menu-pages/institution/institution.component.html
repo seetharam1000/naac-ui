@@ -1,0 +1,126 @@
+<main class="institution-page">
+  <section class="institution-hero">
+    <div>
+      <h1>{{ fetchedInstitution?.profileTitle || 'College Profile' }}</h1>
+      <p>
+        {{
+          fetchedInstitution?.description ||
+            'Manage the institution details and university affiliation for this academic year.'
+        }}
+      </p>
+    </div>
+    <span class="year-badge">AY {{ selectedAcademicYear }}</span>
+  </section>
+
+  @if (fetching) {
+    <p class="institution-message" role="status">
+      Loading institution details for {{ selectedAcademicYear }}…
+    </p>
+  }
+  @if (error) {
+    <p class="institution-message error" role="alert">{{ error }}</p>
+  }
+  @if (notice) {
+    <p class="institution-message notice" role="status">{{ notice }}</p>
+  }
+  @if (!isAdmin) {
+    <p class="view-only-message">View only. Admin access is required to edit this profile.</p>
+  }
+
+  <form class="institution-form" (ngSubmit)="save()">
+    <fieldset [disabled]="fetching || saving">
+      <section class="institution-card">
+        @if (isAdmin) {
+          <h2>Basic details</h2>
+          <p class="section-description">How the institution is identified.</p>
+        }
+
+        <div class="institution-fields">
+          <label class="institution-field">
+            <span>Institution name</span>
+            <input
+              name="institutionName"
+              [(ngModel)]="institution.institutionName"
+              placeholder="Enter institution name"
+              [readonly]="!isAdmin"
+              required
+            />
+            @if (isAdmin) {
+              <small>Full registered name</small>
+            }
+          </label>
+
+          <label class="institution-field">
+            <span>Institution type</span>
+            <input
+              name="institutionType"
+              [(ngModel)]="institution.institutionType"
+              [placeholder]="isAdmin ? 'For example, College' : ''"
+              [readonly]="!isAdmin"
+              required
+            />
+            @if (isAdmin) {
+              <small>For example, College</small>
+            }
+          </label>
+        </div>
+      </section>
+
+      <section class="institution-card">
+        @if (isAdmin) {
+          <h2>Affiliation</h2>
+          <p class="section-description">Link with the parent university.</p>
+        }
+
+        <div class="institution-fields">
+          <label class="institution-field">
+            <span>Affiliation status</span>
+            <input
+              name="affiliationStatus"
+              [(ngModel)]="institution.affiliationStatus"
+              placeholder="For example, Affiliated"
+              [readonly]="!isAdmin"
+              required
+            />
+            @if (isAdmin) {
+              <small>Current status</small>
+            }
+          </label>
+
+          <label class="institution-field">
+            <span>Affiliating university (if applicable)</span>
+            <input
+              name="affiliatingUniversity"
+              [(ngModel)]="institution.affiliatingUniversity"
+              placeholder="Enter affiliating university"
+              [readonly]="!isAdmin"
+            />
+            @if (isAdmin) {
+              <small>Leave blank if not affiliated</small>
+            }
+          </label>
+        </div>
+      </section>
+
+      @if (isAdmin) {
+        <div class="institution-actions">
+          <button
+            class="cancel-button"
+            type="button"
+            [disabled]="fetching || saving"
+            (click)="cancel()"
+          >
+            Cancel
+          </button>
+          <button
+            class="submit-button"
+            type="submit"
+            [disabled]="fetching || saving"
+          >
+            {{ saving ? 'Saving…' : 'Save changes' }}
+          </button>
+        </div>
+      }
+    </fieldset>
+  </form>
+</main>

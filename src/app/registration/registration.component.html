@@ -1,0 +1,181 @@
+<main class="registration-page">
+  <section class="registration-heading">
+    <h1>Create an account</h1>
+  </section>
+
+  @if (error) {
+    <p class="registration-message error" role="alert">{{ error }}</p>
+  }
+  @if (notice) {
+    <p class="registration-message notice" role="status">{{ notice }}</p>
+  }
+
+  <form #registrationForm="ngForm" class="registration-form" (ngSubmit)="submit()">
+    <fieldset [disabled]="saving">
+      <div class="registration-grid">
+        <section class="registration-card">
+          <h2>Account details</h2>
+          <div class="registration-fields">
+            <label class="registration-field">
+              <span>Username</span>
+              <input name="username" [(ngModel)]="user.username" autocomplete="off" required />
+            </label>
+            <label class="registration-field">
+              <span>Password</span>
+              <input
+                type="password"
+                name="password"
+                [(ngModel)]="user.password"
+                autocomplete="new-password"
+                required
+              />
+            </label>
+            <label class="registration-field">
+              <span>Enrollment ID</span>
+              <input name="enrollId" [(ngModel)]="user.enrollId" required />
+            </label>
+            <label class="registration-field">
+              <span>Department</span>
+              <input name="department" [(ngModel)]="user.department" required />
+            </label>
+            <label class="registration-field">
+              <span>Category</span>
+              <input name="category" [(ngModel)]="user.category" required />
+            </label>
+            <label class="registration-field">
+              <span>Designation</span>
+              <input name="designation" [(ngModel)]="user.designation" required />
+            </label>
+            <label class="registration-field">
+              <span>Role</span>
+              <select name="role" [(ngModel)]="user.role" required>
+                @for (role of roles; track role) {
+                  <option [value]="role">{{ role }}</option>
+                }
+              </select>
+            </label>
+            <label class="registration-field">
+              <span>Gender</span>
+              <select name="gender" [(ngModel)]="user.gender" required>
+                <option [ngValue]="null">Not specified</option>
+                @for (gender of genders; track gender) {
+                  <option [ngValue]="gender">{{ gender }}</option>
+                }
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="registration-card">
+          <h2>Contact information</h2>
+          <div class="registration-fields">
+            <label class="registration-field">
+              <span>Email ID</span>
+              <input
+                type="email"
+                name="emailId"
+                [(ngModel)]="user.emailId"
+                autocomplete="email"
+                required
+              />
+            </label>
+            <label class="registration-field">
+              <span>Primary mobile number</span>
+              <input
+                type="tel"
+                name="primaryMobileNumber"
+                [(ngModel)]="user.primaryMobileNumber"
+                autocomplete="tel"
+                required
+              />
+            </label>
+            <label class="registration-field">
+              <span>Secondary mobile number</span>
+              <input
+                type="tel"
+                name="secondaryMobileNumber"
+                [(ngModel)]="user.secondaryMobileNumber"
+              />
+            </label>
+          </div>
+        </section>
+
+        <section class="registration-card">
+          <h2>Employment details</h2>
+          <div class="registration-fields">
+            <label class="registration-field">
+              <span>Date of birth</span>
+              <input type="date" name="dob" [(ngModel)]="user.dob" required />
+            </label>
+            <label class="registration-field">
+              <span>Date of joining</span>
+              <input type="date" name="doj" [(ngModel)]="user.doj" required />
+            </label>
+          </div>
+        </section>
+
+        <section class="registration-card">
+          <h2>Profile photo and status</h2>
+          <div class="registration-fields profile-fields">
+            <div class="image-preview-row">
+              <img [src]="profileImageDisplay" alt="Profile image preview" />
+              <div>
+                <strong>
+                  {{
+                    profileImagePreview
+                      ? 'Selected image'
+                      : user.profileImage
+                        ? 'Uploaded image'
+                        : 'Default avatar preview (not saved)'
+                  }}
+                </strong>
+                <span>
+                  {{
+                    profileImagePreview
+                      ? selectedImageName
+                      : user.profileImage || 'Choose an image to preview it here.'
+                  }}
+                </span>
+                @if (profileImagePreview || user.profileImage) {
+                  <button
+                    class="remove-image-button"
+                    type="button"
+                    (click)="clearProfileImage()"
+                  >
+                    Remove image
+                  </button>
+                }
+              </div>
+            </div>
+            <label class="registration-field image-upload">
+              <span>Upload profile image (optional)</span>
+              <input
+                type="file"
+                name="profileImageFile"
+                #profileImageInput
+                accept="image/*"
+                (change)="onProfileImageSelected($event)"
+              />
+              <small>Leave this empty to create the account without a profile photo.</small>
+            </label>
+            <label class="status-field">
+              <input type="checkbox" name="status" [(ngModel)]="user.status" />
+              <span>Account active</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <div class="registration-actions">
+        <button class="secondary-button" type="button" (click)="resetForm()">Clear form</button>
+        <button
+          class="primary-button"
+          type="submit"
+          [disabled]="saving || registrationForm.invalid || !requiredFieldsFilled"
+        >
+          {{ saving ? 'Registering…' : 'Create account' }}
+        </button>
+      </div>
+    </fieldset>
+  </form>
+</main>

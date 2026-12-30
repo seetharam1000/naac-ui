@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0f5"/>
+      <stop offset="1" stop-color="#eccfe3"/>
+    </linearGradient>
+    <radialGradient id="skin" cx=".36" cy=".25" r=".82">
+      <stop stop-color="#f0c3a0"/>
+      <stop offset="1" stop-color="#c88d6b"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4a2d32"/>
+      <stop offset="1" stop-color="#241b29"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b45a8e"/>
+      <stop offset="1" stop-color="#753767"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#background)"/>
+  <circle cx="128" cy="118" r="92" fill="#fff" opacity=".2"/>
+  <path d="M22 256c5-48 39-75 106-75s101 27 106 75" fill="url(#shirt)"/>
+  <path d="m100 188 28 25 28-25-8-24h-40z" fill="#c88a68"/>
+  <path d="M70 213c18-13 37-19 58-19s40 6 58 19l-16 43H86z" fill="#f7edf4"/>
+  <path d="M65 128V84C65 32 91 9 128 9s63 23 63 75v52c0 25-8 39-23 49l-8-67c-7-23-18-34-32-34s-25 11-32 34l-8 67c-15-10-23-24-23-57z" fill="url(#hair)"/>
+  <ellipse cx="78" cy="116" rx="9" ry="16" fill="#d39a76"/>
+  <ellipse cx="178" cy="116" rx="9" ry="16" fill="#d39a76"/>
+  <path d="M82 91c0-34 18-54 46-54s46 20 46 54v25c0 36-19 61-46 61s-46-25-46-61z" fill="url(#skin)"/>
+  <path d="M80 92c4-36 21-56 48-56 27 0 43 20 48 56-13-14-29-21-48-21s-35 7-48 21z" fill="url(#hair)"/>
+  <path d="M96 106c7-5 14-5 21 0m22 0c7-5 14-5 21 0" fill="none" stroke="#583d39" stroke-linecap="round" stroke-width="3.5"/>
+  <ellipse cx="107" cy="118" rx="3.3" ry="3.8" fill="#372b2d"/>
+  <ellipse cx="149" cy="118" rx="3.3" ry="3.8" fill="#372b2d"/>
+  <path d="M128 120c-2 11-5 17-3 19 2 2 5 2 7 0" fill="none" stroke="#b4775d" stroke-linecap="round" stroke-width="3"/>
+  <path d="M114 151c8 7 20 7 28 0" fill="none" stroke="#a34f62" stroke-linecap="round" stroke-width="3"/>
+</svg>

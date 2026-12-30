@@ -1,0 +1,268 @@
+:host {
+  display: block;
+}
+
+.registration-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 20px;
+  color: #233550;
+}
+
+.registration-heading {
+  margin: 0 auto 14px;
+}
+
+.registration-heading h1 {
+  margin: 0;
+  color: #17345f;
+  font-size: 26px;
+}
+
+.registration-form {
+  max-width: none;
+  margin: 0 auto;
+}
+
+.registration-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.registration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.registration-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(22 46 79 / 5%);
+}
+
+.registration-card h2 {
+  margin: 0 0 12px;
+  color: #213b60;
+  font-size: 16px;
+}
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.registration-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  margin: 0;
+  color: #30425d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.registration-field input,
+.registration-field select,
+.registration-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #25364e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.registration-field input:focus,
+.registration-field select:focus,
+.registration-field textarea:focus {
+  border-color: #3478ce;
+  outline: 3px solid rgb(52 120 206 / 13%);
+}
+
+.registration-field input[type='file'] {
+  min-height: 42px;
+  padding: 7px;
+}
+
+.registration-field input[type='file']::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: #edf4ff;
+  color: #245c9e;
+  cursor: pointer;
+  font: inherit;
+}
+
+.image-upload {
+  grid-column: span 2;
+}
+
+.image-preview-row {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin-top: 2px;
+  padding: 10px;
+  border: 1px solid #e3eaf3;
+  border-radius: 12px;
+  background: #f8faff;
+  color: #60718a;
+  font-size: 12px;
+}
+
+.image-preview-row img {
+  width: 104px;
+  height: 104px;
+  flex: 0 0 104px;
+  border: 2px solid #e3eaf3;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.image-preview-row div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.image-preview-row strong {
+  color: #30425d;
+  font-size: 13px;
+}
+
+.image-preview-row span {
+  overflow-wrap: anywhere;
+  color: #60718a;
+  font-size: 12px;
+}
+
+.remove-image-button {
+  align-self: flex-start;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #a23c43;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.image-upload small {
+  color: #687991;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.status-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #30425d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-field input {
+  width: 16px;
+  height: 16px;
+  accent-color: #1767c2;
+}
+
+.registration-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.registration-actions button {
+  min-height: 40px;
+  padding: 9px 17px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.secondary-button {
+  border-color: #cbd5e3 !important;
+  background: #fff;
+  color: #3a4b64;
+}
+
+.primary-button {
+  background: #1767c2;
+  color: #fff;
+}
+
+.registration-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.registration-message {
+  max-width: none;
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.registration-message.error {
+  color: #9c2c32;
+  background: #fff0f0;
+}
+
+.registration-message.notice {
+  color: #1d683a;
+  background: #ebf8ef;
+}
+
+@media (max-width: 760px) {
+  .registration-page {
+    padding: 16px;
+  }
+
+  .registration-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .registration-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .image-upload {
+    grid-column: auto;
+  }
+
+  .image-preview-row img {
+    width: 82px;
+    height: 82px;
+    flex-basis: 82px;
+  }
+}

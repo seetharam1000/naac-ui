@@ -1,0 +1,83 @@
+<main>
+  <h1>Evidence Repository</h1>
+  <div class="filters">
+    <label>
+      Module
+      <input name="filterModule" [(ngModel)]="moduleFilter" required />
+    </label>
+    <label>
+      Institution ID (optional)
+      <input name="filterInstitution" [(ngModel)]="institutionFilter" />
+    </label>
+    <button mat-button type="button" (click)="load()">Refresh</button>
+  </div>
+
+  <h2>{{ editingId ? 'Edit record' : 'Create record' }}</h2>
+  <form (ngSubmit)="save()">
+    <label>
+      Module
+      <input name="module" [(ngModel)]="record.module" required />
+    </label>
+    <label>
+      Institution ID
+      <input name="institutionId" [(ngModel)]="record.institutionId" required />
+    </label>
+    <label>
+      Academic year
+      <input name="academicYear" [(ngModel)]="record.academicYear" required />
+    </label>
+    <label>
+      Title
+      <input name="title" [(ngModel)]="record.title" required />
+    </label>
+    <label>
+      Description
+      <textarea name="description" [(ngModel)]="record.description"></textarea>
+    </label>
+    <label>
+      Status
+      <input name="status" [(ngModel)]="record.status" required />
+    </label>
+    <label>
+      Evidence URL
+      <input type="url" name="evidenceUrl" [(ngModel)]="record.evidenceUrl" />
+    </label>
+    <div class="actions">
+      <button mat-raised-button color="primary" type="submit">
+        {{ editingId ? 'Save changes' : 'Add record' }}
+      </button>
+      <button mat-button type="button" (click)="cancelEdit()">Clear</button>
+    </div>
+  </form>
+
+  @if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+  @if (notice) {
+    <p class="notice" role="status">{{ notice }}</p>
+  }
+  @if (!records.length) {
+    <p>No records found for this module and institution.</p>
+  }
+  @for (item of records; track item.id) {
+    <article class="record card">
+      <div class="card-content">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.module }} · {{ item.institutionId }} · {{ item.academicYear }}</p>
+        <p>{{ item.description || 'No description' }}</p>
+        <p><strong>Status:</strong> {{ item.status }}</p>
+        @if (item.evidenceUrl) {
+          <p>
+            <a [href]="item.evidenceUrl" target="_blank" rel="noopener noreferrer">
+              Open evidence
+            </a>
+          </p>
+        }
+        <div class="actions">
+          <button mat-button type="button" (click)="startEdit(item)">Edit</button>
+          <button mat-button type="button" (click)="delete(item)">Delete</button>
+        </div>
+      </div>
+    </article>
+  }
+</main>

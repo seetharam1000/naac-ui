@@ -1,0 +1,137 @@
+@if (auth.currentUser; as user) {
+  <main class="profile-page">
+    <section class="profile-hero">
+      @if (showProfileImage && user.profileImage) {
+        <img
+          class="profile-photo"
+          [src]="user.profileImage"
+          alt="Profile photo"
+          (error)="onProfileImageError(user.profileImage)"
+        />
+      } @else {
+        <div
+          class="profile-photo photo-placeholder"
+          [class.avatar-male]="user.gender === 'Male'"
+          [class.avatar-female]="user.gender === 'Female'"
+          [class.avatar-transgender]="user.gender === 'Transgender'"
+          role="img"
+          [attr.aria-label]="'Default profile avatar, ' + (user.gender || 'unspecified gender')"
+        >
+          <img [src]="defaultAvatarImage" alt="" />
+        </div>
+      }
+      <div class="profile-identity">
+        <h1>{{ user.username }}</h1>
+        <p>{{ user.designation || 'Designation not provided' }}<span>{{ user.department || 'Department not provided' }}</span></p>
+        <span class="profile-status" [class.inactive]="!isActive">
+          <i></i>{{ isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+    </section>
+
+    <section class="profile-stats" aria-label="Profile summary">
+      <article class="profile-stat service-stat">
+        <span class="stat-symbol" aria-hidden="true">▢</span>
+        <strong>{{ serviceYears ?? '—' }}</strong>
+        <span>Years of service</span>
+      </article>
+      <article class="profile-stat joining-stat">
+        <span class="stat-symbol" aria-hidden="true">▦</span>
+        <strong>{{ formatYear(user.doj) }}</strong>
+        <span>Year of joining</span>
+      </article>
+      <article class="profile-stat role-stat">
+        <span class="stat-symbol" aria-hidden="true">⬡</span>
+        <strong>{{ displayRole }}</strong>
+        <span>Access role</span>
+      </article>
+      <article class="profile-stat age-stat">
+        <span class="stat-symbol" aria-hidden="true">♙</span>
+        <strong>{{ age ?? '—' }}</strong>
+        <span>Age in years</span>
+      </article>
+    </section>
+
+    <div class="profile-content-grid">
+      <section class="profile-panel details-panel">
+        <h2>Profile details</h2>
+        <div class="profile-details">
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">♙</span>
+            <div><small>Username</small><strong>{{ user.username }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">▤</span>
+            <div><small>Enrollment ID</small><strong>{{ user.enrollId || 'Not provided' }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">▢</span>
+            <div><small>Department</small><strong>{{ user.department || 'Not provided' }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">▢</span>
+            <div><small>Designation</small><strong>{{ user.designation || 'Not provided' }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">⬡</span>
+            <div><small>Category</small><strong>{{ formatLabel(user.category) }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">⬡</span>
+            <div><small>Role</small><strong>{{ displayRole }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">@</span>
+            <div><small>Email ID</small><strong>{{ user.emailId || 'Not provided' }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">☎</span>
+            <div><small>Primary mobile number</small><strong>{{ user.primaryMobileNumber || 'Not provided' }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">☎</span>
+            <div><small>Secondary mobile number</small><strong>{{ user.secondaryMobileNumber || 'Not provided' }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">⚥</span>
+            <div><small>Gender</small><strong>{{ formatLabel(user.gender) }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">▦</span>
+            <div><small>Date of birth</small><strong>{{ formatDate(user.dob) }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">▦</span>
+            <div><small>Date of joining</small><strong>{{ formatDate(user.doj) }}</strong></div>
+          </div>
+          <div class="profile-detail">
+            <span class="detail-symbol" aria-hidden="true">▦</span>
+            <div><small>Date of exit</small><strong>{{ formatDate(user.doe) }}</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-panel journey-panel">
+        <h2>Journey</h2>
+        @if (journeyItems.length) {
+          <ol class="journey-list">
+            @for (item of journeyItems; track item.label) {
+              <li>
+                <span class="journey-marker" aria-hidden="true"></span>
+                <div>
+                  <strong>{{ item.date }}</strong>
+                  <small>{{ item.label }}</small>
+                  @if (item.detail) {
+                    <small class="journey-detail">{{ item.detail }}</small>
+                  }
+                </div>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="journey-empty">Journey dates are not available.</p>
+        }
+      </section>
+    </div>
+  </main>
+}

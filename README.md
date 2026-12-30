@@ -12,6 +12,14 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Backend API
+
+The UI connects to the GraphQL endpoint at `http://localhost:8080/graphql` by default. To use another endpoint, define `window.NAAC_API` before the Angular application loads.
+
+The admin registration form uploads profile images with `POST /api/users/profile-image`, using the multipart field `file`. The endpoint should return JSON containing the saved image path as `{ "path": "/uploads/profile.jpg" }`; the UI stores that path with the user record.
+
+The UI uses lazy-loaded Login, Registration, My Profile, Records, Dashboard, and menu-page modules. Each sidebar option routes to its own Angular component; the profile and evidence repository pages retain the existing profile and record CRUD workflows. Registration is admin-only. The menu-page components provide separate workspaces for institution, departments, faculty, students, NAAC criteria, IQAC, SSR/AQAR, reports, approvals, and settings. The UI connects to the backend for login, user creation, and records; the additional workspaces are ready for their module-specific data and workflows.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

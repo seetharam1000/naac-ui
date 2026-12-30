@@ -1,0 +1,50 @@
+<main class="login-page">
+  <div class="login-brand">
+    <span class="college-mark" role="img" aria-label="College emblem">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 43 10v12c0 11-8 18-19 23C13 40 5 33 5 22V10L24 3Z" />
+        <path d="m12 16 12-6 12 6-12 6-12-6Zm4 4v8h16v-8M12 32h24m-20-4v4m8-4v4m8-4v4" />
+      </svg>
+    </span>
+    <div class="college-copy">
+      <h1>Sri Venkateswara Arts &amp; Science College</h1>
+      <p>Autonomous Institution&nbsp; | &nbsp;Affiliated to University</p>
+    </div>
+  </div>
+  <section class="login-stage" aria-labelledby="login-title">
+    <div class="login-card">
+      <h2 id="login-title">Welcome back</h2>
+      <p class="login-subtitle">Sign in to continue</p>
+      <form class="login-form" (ngSubmit)="submit()">
+        <label for="enrollId">Enrollment ID</label>
+        <input
+          id="enrollId"
+          name="enrollId"
+          [(ngModel)]="enrollId"
+          placeholder="Enter your enrollment ID"
+          autocomplete="username"
+          required
+        />
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+        <button class="forgot-password" type="button" (click)="forgotPassword()">
+          Forgot password?
+        </button>
+        <button mat-raised-button color="primary" type="submit" class="sign-in-button">
+          Sign in
+        </button>
+      </form>
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+    </div>
+  </section>
+</main>

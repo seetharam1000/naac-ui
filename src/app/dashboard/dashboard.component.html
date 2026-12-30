@@ -1,0 +1,156 @@
+<main class="dashboard-page">
+  <section class="welcome-banner" aria-label="Accreditation readiness">
+    <div class="welcome-copy">
+      <p class="eyebrow">SRI VENKATESWARA ARTS &amp; SCIENCE COLLEGE</p>
+      <h1>NAAC ERP</h1>
+      <p>Towards Excellence in Higher Education...</p>
+    </div>
+    <div class="readiness-card">
+      <strong>Accreditation Readiness</strong>
+      <div class="readiness-content">
+        <div class="readiness-ring"><span>92%</span></div>
+        <div class="grade">
+          <span>NAAC Grade</span>
+          <strong>A++</strong>
+          <small>(Target)</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="summary-grid" aria-label="Institution overview">
+    <article class="summary-card blue">
+      <span class="summary-icon" aria-hidden="true">▤</span>
+      <div><span>Overall Progress</span><strong>78%</strong><small>↑ +5%</small></div>
+      <span class="summary-arrow" aria-hidden="true">→</span>
+    </article>
+    <article class="summary-card teal">
+      <span class="summary-icon" aria-hidden="true">▧</span>
+      <div><span>Documents Uploaded</span><strong>1,248</strong><small>↑ +12%</small></div>
+      <span class="summary-arrow" aria-hidden="true">→</span>
+    </article>
+    <article class="summary-card violet">
+      <span class="summary-icon" aria-hidden="true">♟</span>
+      <div><span>Departments</span><strong>24</strong><small>↑ +0%</small></div>
+      <span class="summary-arrow" aria-hidden="true">→</span>
+    </article>
+    <article class="summary-card orange">
+      <span class="summary-icon" aria-hidden="true">◷</span>
+      <div><span>Pending Reviews</span><strong>36</strong><small class="down">↓ -8%</small></div>
+      <span class="summary-arrow" aria-hidden="true">→</span>
+    </article>
+  </section>
+
+  <section class="content-grid">
+    <article class="panel criteria-panel">
+      <div class="panel-heading">
+        <h2><span class="heading-icon" aria-hidden="true">▥</span> NAAC Criteria Progress</h2>
+        <a routerLink="/records">View Details <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="criteria-grid">
+        @for (criterion of criteria; track criterion.number) {
+          <div [class]="'criterion-card ' + criterion.tone">
+            <div class="criterion-top">
+              <span class="criterion-icon" aria-hidden="true">
+                @switch (criterion.number) {
+                  @case (1) { ◧ }
+                  @case (2) { ♜ }
+                  @case (3) { ⚗ }
+                  @case (4) { ▥ }
+                  @case (5) { ♟ }
+                  @case (6) { ▤ }
+                  @default { ♛ }
+                }
+              </span>
+              <strong>Criterion {{ criterion.number }}</strong>
+              <span>{{ criterion.title }}</span>
+            </div>
+            <div class="criterion-bottom">
+              <strong>{{ criterion.progress }}%</strong>
+              <div class="progress-track"><span [style.width.%]="criterion.progress"></span></div>
+              <small [class.needs-attention]="criterion.state === 'Needs Attention'">
+                <span aria-hidden="true">{{ criterion.state === 'Needs Attention' ? '!' : criterion.state === 'In Progress' ? '◷' : '✓' }}</span>
+                {{ criterion.state }}
+              </small>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="panel notifications-panel">
+      <div class="panel-heading">
+        <h2><span class="heading-icon" aria-hidden="true">♟</span> Recent Notifications</h2>
+        <a routerLink="/records">View All <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="notification-list">
+        @for (notification of notifications; track notification.text) {
+          <li>
+            <span [class]="'notification-dot ' + notification.tone"></span>
+            <span class="notification-text">{{ notification.text }}</span>
+            <small>{{ notification.time }}</small>
+          </li>
+        }
+      </ul>
+    </article>
+  </section>
+
+  <section class="lower-grid">
+    <article class="panel performance-panel">
+      <div class="panel-heading">
+        <h2><span class="heading-icon" aria-hidden="true">▥</span> Institutional Performance</h2>
+        <button type="button" class="period-button">Last 1 Year <span aria-hidden="true">⌄</span></button>
+      </div>
+      <div class="chart-legend"><span><i></i> Quality Score</span><span><i></i> Target</span></div>
+      <div class="chart-wrap">
+        <div class="y-labels"><span>100%</span><span>80%</span><span>60%</span><span>40%</span></div>
+        <svg class="line-chart" viewBox="0 0 460 150" role="img" aria-label="Institutional quality score trending upward from 68 to 100 percent">
+          <defs>
+            <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#1680ff" stop-opacity=".22" />
+              <stop offset="100%" stop-color="#1680ff" stop-opacity=".02" />
+            </linearGradient>
+          </defs>
+          <path class="chart-area" d="M20 111 L65 102 L110 91 L155 85 L200 80 L245 72 L290 62 L335 62 L380 57 L415 52 L440 44 L440 130 L20 130 Z" />
+          <path class="chart-line" d="M20 111 L65 102 L110 91 L155 85 L200 80 L245 72 L290 62 L335 62 L380 57 L415 52 L440 44" />
+          <g class="chart-points">
+            <circle cx="20" cy="111" r="4" /><circle cx="65" cy="102" r="4" /><circle cx="110" cy="91" r="4" />
+            <circle cx="155" cy="85" r="4" /><circle cx="200" cy="80" r="4" /><circle cx="245" cy="72" r="4" />
+            <circle cx="290" cy="62" r="4" /><circle cx="335" cy="62" r="4" /><circle cx="380" cy="57" r="4" />
+            <circle cx="415" cy="52" r="4" /><circle cx="440" cy="44" r="4" />
+          </g>
+        </svg>
+      </div>
+      <div class="month-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    </article>
+
+    <article class="panel department-panel">
+      <div class="panel-heading">
+        <h2><span class="heading-icon" aria-hidden="true">▥</span> Department-wise Performance</h2>
+      </div>
+      <div class="department-content">
+        <div class="department-donut"><div><strong>24</strong><span>Departments</span></div></div>
+        <ul class="department-legend">
+          <li><span><i class="excellent"></i>Excellent</span><strong>8</strong></li>
+          <li><span><i class="good"></i>Good</span><strong>10</strong></li>
+          <li><span><i class="improvement"></i>Needs Improvement</span><strong>6</strong></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="panel activities-panel">
+      <div class="panel-heading">
+        <h2><span class="heading-icon" aria-hidden="true">▣</span> Upcoming Activities</h2>
+        <a routerLink="/records">View Calendar <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="activity-list">
+        @for (activity of activities; track activity.day) {
+          <li>
+            <span class="activity-date"><strong>{{ activity.day }}</strong><small>{{ activity.month }}</small></span>
+            <span class="activity-copy"><strong>{{ activity.title }}</strong><small>{{ activity.time }}</small></span>
+          </li>
+        }
+      </ul>
+    </article>
+  </section>
+</main>
